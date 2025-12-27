@@ -3,14 +3,15 @@ import 'package:flutter/material.dart';
 class SecondsBorderPainter extends CustomPainter {
   final double seconds; // 0.0 to 60.0
   final Color color;
+  final bool isFilling;
 
-  SecondsBorderPainter({required this.seconds, required this.color});
+  SecondsBorderPainter({required this.seconds, required this.color, required this.isFilling});
 
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final paint = Paint()
-      ..color = color.withOpacity(0.5)
+      ..color = color.withValues(alpha: 0.5)
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -20,10 +21,28 @@ class SecondsBorderPainter extends CustomPainter {
 
     double progress = (seconds % 60) / 60;
 
+    double start;
+    double end;
+
+
     final pathMetrics = path.computeMetrics().first;
+    final totalLength = pathMetrics.length;
+    // final extractPath = pathMetrics.extractPath(
+    //   0,
+    //   pathMetrics.length * progress,
+    // );
+    if(isFilling){
+      start = 0.0;
+      end = progress*totalLength;
+    }
+    else{
+      start = totalLength * progress;
+      end = totalLength;
+    }
+    if(end<=start)return;
     final extractPath = pathMetrics.extractPath(
-      0,
-      pathMetrics.length * progress,
+      start,
+      end,
     );
 
     canvas.drawPath(
@@ -36,5 +55,5 @@ class SecondsBorderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(SecondsBorderPainter oldDelegate) => 
-      oldDelegate.seconds != seconds;
+      oldDelegate.seconds != seconds || oldDelegate.isFilling != isFilling;
 }
