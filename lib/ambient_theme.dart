@@ -22,7 +22,7 @@ class AmbientTheme {
           end: Alignment.bottomRight,
         ),
         contentColor: const Color(0xFF263238),
-        borderColor: const Color(0xFF2C3E50).withValues(alpha: 0.1),
+        borderColor: const Color(0xFF2C3E50),
       );
     } else if (hour >= 12 && hour < 17) {
       return AmbientTheme(
@@ -48,7 +48,7 @@ class AmbientTheme {
     } else {
       return AmbientTheme(
         bg: const LinearGradient(
-          colors: [Color(0xFF1A237E), Color(0xFF121212)],
+          colors: [Color(0xFF1A237E), Color(0xFF000000)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),

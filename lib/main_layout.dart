@@ -21,6 +21,7 @@ class _MainLayoutState extends State<MainLayout>{
   final PageController _pageController = PageController(initialPage: 1);
   Timer? _snapbackTimer;
   Timer? _timer;
+  int _lastThemeHour = -1;
 
   late final ValueNotifier<AmbientTheme> _themeNotifier;
 
@@ -49,9 +50,13 @@ class _MainLayoutState extends State<MainLayout>{
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
     ]);
-    _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
-      _themeNotifier.value = AmbientTheme.getThemeFor(DateTime.now());
-    });
+    _timer = Timer.periodic(const Duration(minutes: 1),(_){
+    final now = DateTime.now();
+    if(now.hour != _lastThemeHour){
+      _lastThemeHour = now.hour;
+      _themeNotifier.value = AmbientTheme.getThemeFor(now);
+    }
+  });
     super.initState();
   }
 
@@ -82,7 +87,9 @@ class _MainLayoutState extends State<MainLayout>{
                   controller: _pageController,
                   children: [
                     const RemindersPage(),
-                    ClockPage(theme: theme),
+                    ClockPage(
+                      theme: theme,
+                    ),
                     const TodoPage()
                   ],
                 ),
