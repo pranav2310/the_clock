@@ -107,13 +107,38 @@ class _GlassClockCardState extends State<GlassClockCard>{
                       width: 60,
                       height: 60,
                     ),
-                    // const SizedBox(width: 12),
+                    Icon(Icons.thermostat, color: widget.theme.contentColor, size: 24),
+                    const SizedBox(width: 4),
                     Text(
                       '${_currentWeather!.temperature.toStringAsFixed(1)}°C',
                       style: TextStyle(
                         color: widget.theme.contentColor,
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Container(width: 1.5, height: 20, color: widget.theme.contentColor.withValues(alpha: 0.3)),
+                    const SizedBox(width: 16),
+                    Icon(Icons.water_drop_outlined, color: widget.theme.contentColor, size: 22),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${_currentWeather!.humidity}%',
+                      style: TextStyle(
+                        color: widget.theme.contentColor.withValues(alpha: 0.8),
+                        fontSize: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Container(width: 1.5, height: 20, color: widget.theme.contentColor.withValues(alpha: 0.3)),
+                    const SizedBox(width: 16),
+                    Icon(Icons.air, color: widget.theme.contentColor, size: 22),
+                    const SizedBox(width: 6),
+                    Text(
+                      'AQI ${_currentWeather!.aqi} (${_currentWeather!.aqiStatus})',
+                      style: TextStyle(
+                        color: widget.theme.contentColor.withValues(alpha: 0.8),
+                        fontSize: 20,
                       ),
                     ),
                   ],
@@ -160,7 +185,8 @@ class _GlassClockCardState extends State<GlassClockCard>{
                           letterSpacing: 1.2
                         ),
                       ),
-                    )
+                    ),
+                    const SizedBox(height: 20),
                   ]
                 ],
               ),
